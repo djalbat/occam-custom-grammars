@@ -26,7 +26,7 @@ export const statementBNF = `statement                            ::=  "(" (meta
 
                                        |  propertyAssertion  
 
-                                       |  metavariable termSubstitution?
+                                       |  metavariable termSubstitution? (1000)
 
                                        ;`;
 
