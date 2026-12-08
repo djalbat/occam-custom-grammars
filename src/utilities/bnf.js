@@ -9,15 +9,15 @@ const bnfLexer = BNFLexer.fromNothing(),
 
 const { first } = arrayUtilities;
 
-export function ruleFromBNF(bnf, rules) {
+export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
   const content = bnf,  ///
         tokens = bnfLexer.tokenise(content),
-        node = bnfParser.parse(tokens);
+        bnfNode = bnfParser.parse(tokens);
 
   let rule = null;
 
-  if (node !== null) {
-    const rules = node.generateRules(Rule),
+  if (bnfNode !== null) {
+    const rules = bnfNode.generateRules(Rule, precedenceMap),
           rulesLength = rules.length;
 
     if (rulesLength === 1) {
@@ -31,3 +31,7 @@ export function ruleFromBNF(bnf, rules) {
     rules.push(rule);
   }
 }
+
+const defaultPrecedenceMap = {
+  TERM_SUBSTITUTION: 1000
+};
