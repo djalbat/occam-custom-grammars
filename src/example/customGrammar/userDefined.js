@@ -4,7 +4,11 @@ import { CustomGrammar } from "../../index"; ///
 
 import { USER_DEFINED_CUSTOM_GRAMMAR_NAME } from "../grammarNames";
 
-export const termBNF = "term  ::=  argument<NO_WHITESPACE>( \"^\" | \"_\" )<NO_WHITESPACE>argument ;";
+export const termBNF = `
+
+  term  ::=  argument ( "^" | "_" ) argument ;
+
+`;
 
 export const statementBNF = ``;
 
@@ -15,7 +19,11 @@ export const symbolVocabulary = `/(0|[1-9][0-9]*)/
 _
 `;
 
-export const precedenceRelations = ``;
+export const precedenceRelations = `
+
+  +HAT < -UNDERSCORE
+
+`;
 
 const name = USER_DEFINED_CUSTOM_GRAMMAR_NAME,
       json = {

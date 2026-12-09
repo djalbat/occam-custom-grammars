@@ -78,30 +78,21 @@ class View extends Element {
   }
 
   changeHandler = (event, element) => {
-    let customGrammar;
-
     const name = this.getName(),
           ruleName = this.getRuleName(),
-          vocabularyName = this.getVocabularyName();
-
-    switch (name) {
-      case DEFAULT_CUSTOM_GRAMMAR_NAME:
-        customGrammar = defaultCustomGrammar;
-
-        break;
-
-      case USER_DEFINED_CUSTOM_GRAMMAR_NAME:
-        customGrammar = userDefinedCustomGrammar;
-
-        break;
-    }
-
-    const bnf = customGrammar.getBNF(ruleName),
-          vocabulary = customGrammar.getVocabulary(vocabularyName);
+          vocabularyName = this.getVocabularyName(),
+          customGrammar = (name === DEFAULT_CUSTOM_GRAMMAR_NAME) ?
+                            defaultCustomGrammar :
+                              userDefinedCustomGrammar,
+          bnf = customGrammar.getBNF(ruleName),
+          vocabulary = customGrammar.getVocabulary(vocabularyName),
+          precedenceRelations = customGrammar.getPrecedenceRelations();
 
     this.setBNF(bnf);
 
     this.setVocabulary(vocabulary);
+
+    this.setPrecedenceRelations(precedenceRelations);
   }
 
   childElements() {
