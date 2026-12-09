@@ -3,7 +3,6 @@
 import withStyle from "easy-with-style";  ///
 
 import { Element } from "easy";
-import { rulesUtilities } from "occam-parsers";
 import { NominalLexer, NominalParser } from "occam-grammars";
 import { RowsDiv, ColumnDiv, ColumnsDiv, VerticalSplitterDiv } from "easy-layout";
 import { lexersUtilities, parsersUtilities, CombinedCustomGrammar } from "../index";  ///
@@ -16,17 +15,15 @@ import RuleNameSelect from "./select/ruleName";
 import ContentTextarea from "./textarea/content";
 import ParseTreeTextarea from "./textarea/parseTree";
 import StartRuleNameInput from "./input/startRuleName";
-import NominalBNFTextarea from "./textarea/nominalBNF";
 import VocabularyTextarea from "./textarea/vocabulary";
 import VocabularyNameSelect from "./select/vocabularyName";
 import defaultCustomGrammar from "../customGrammar/default";
 import userDefinedCustomGrammar from "./customGrammar/userDefined";
+import PrecedenceRelationsTextarea from "./textarea/precedenceRelations";
 
-import { rulesFromParser } from "./utilities/rules";
 import { DEFAULT_CUSTOM_GRAMMAR_NAME, USER_DEFINED_CUSTOM_GRAMMAR_NAME } from "./grammarNames";
 
-const { rulesAsString } = rulesUtilities,
-      { lexerFromCombinedCustomGrammar } = lexersUtilities,
+const { lexerFromCombinedCustomGrammar } = lexersUtilities,
       { parserFromCombinedCustomGrammar } = parsersUtilities;
 
 class View extends Element {
@@ -36,19 +33,17 @@ class View extends Element {
             name = this.getName(),
             ruleName = this.getRuleName(),
             vocabulary = this.getVocabulary(),
-            vocabularyName = this.getVocabularyName();
+            vocabularyName = this.getVocabularyName(),
+            precedenceRelations = this.getPrecedenceRelations(),
+            customGrammar = (name === DEFAULT_CUSTOM_GRAMMAR_NAME) ?
+                              defaultCustomGrammar :
+                                userDefinedCustomGrammar;
 
-      if (name === DEFAULT_CUSTOM_GRAMMAR_NAME) {
-        defaultCustomGrammar.setBNF(ruleName, bnf);
+      customGrammar.setBNF(ruleName, bnf);
 
-        defaultCustomGrammar.setVocabulary(vocabularyName, vocabulary);
-      }
+      customGrammar.setVocabulary(vocabularyName, vocabulary);
 
-      if (name === USER_DEFINED_CUSTOM_GRAMMAR_NAME) {
-        userDefinedCustomGrammar.setBNF(ruleName, bnf);
-
-        userDefinedCustomGrammar.setVocabulary(vocabularyName, vocabulary);
-      }
+      customGrammar.setPrecedenceRelations(precedenceRelations);
 
       const customGrammars = [
               userDefinedCustomGrammar,
@@ -73,13 +68,6 @@ class View extends Element {
       }
 
       this.setParseTree(parseTree);
-
-      const nominalRules = rulesFromParser(nominalParser),
-            multiLine = true,
-            rulesString = rulesAsString(nominalRules, multiLine),
-            nominalBNF = rulesString;  ///
-
-      this.setNominalBNF(nominalBNF);
     // } catch (error) {
     //   console.log(error);
     //
@@ -140,6 +128,10 @@ class View extends Element {
             <RuleNameSelect onChange={changeHandler} />
             <BNFTextarea onKeyUp={keyUpHandler} />
             <SubHeading>
+              Precedence relations
+            </SubHeading>
+            <PrecedenceRelationsTextarea/>
+            <SubHeading>
               Start rule
             </SubHeading>
             <StartRuleNameInput onKeyUp={keyUpHandler} />
@@ -156,10 +148,6 @@ class View extends Element {
               Parse tree
             </SubHeading>
             <ParseTreeTextarea />
-            <SubHeading>
-              Nominal BNF
-            </SubHeading>
-            <NominalBNFTextarea />
           </RowsDiv>
         </ColumnDiv>
       </ColumnsDiv>

@@ -2,6 +2,7 @@
 
 import CustomGrammar from "../customGrammar";
 
+import { EMPTY_STRING } from "../constants";
 import { DEFAULT_CUSTOM_GRAMMAR_NAME } from "../grammarNames";
 
 export const termBNF = `term                                 ::=  "(" (argument) ")"
@@ -30,9 +31,15 @@ export const statementBNF = `statement                            ::=  "(" (meta
 
                                        ;`;
 
-export const typeVocabulary = "";
+export const typeVocabulary = EMPTY_STRING;
 
-export const symbolVocabulary = "";
+export const symbolVocabulary = EMPTY_STRING;
+
+export const precedenceRelations = `
+
+  +TERM_SUBSTITUTION
+
+`;
 
 const name = DEFAULT_CUSTOM_GRAMMAR_NAME,
       json = {
@@ -40,7 +47,8 @@ const name = DEFAULT_CUSTOM_GRAMMAR_NAME,
         termBNF,
         statementBNF,
         typeVocabulary,
-        symbolVocabulary
+        symbolVocabulary,
+        precedenceRelations
       };
 
 const defaultCustomGrammar = CustomGrammar.fromJSON(json);

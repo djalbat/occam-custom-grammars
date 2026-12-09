@@ -6,12 +6,13 @@ import { TERM_RULE_NAME, STATEMENT_RULE_NAME } from "./ruleNames";
 import { TYPE_VOCABULARY_NAME, SYMBOL_VOCABULARY_NAME } from "./vocabularyNames";
 
 export default class CustomGrammar {
-  constructor(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary) {
+  constructor(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations) {
     this.name = name;
     this.termBNF = termBNF;
     this.statementBNF = statementBNF;
     this.typeVocabulary = typeVocabulary;
     this.symbolVocabulary = symbolVocabulary;
+    this.precedenceRelations = precedenceRelations;
   }
   
   getName() {
@@ -32,6 +33,10 @@ export default class CustomGrammar {
 
   getSymbolVocabulary() {
     return this.symbolVocabulary;
+  }
+
+  getPrecedenceRelations() {
+    return this.precedenceRelations;
   }
 
   getBNF(ruleName) {
@@ -121,6 +126,10 @@ export default class CustomGrammar {
     }
   }
 
+  setPrecedenceRelations(precedenceRelations) {
+    this.precedenceRelations = precedenceRelations;
+  }
+
   resetBNF(ruleName) {
     const bnf = EMPTY_STRING;
 
@@ -133,10 +142,16 @@ export default class CustomGrammar {
     this.setVocabulary(vocabularyName, vocabulary);
   }
 
-  update(ruleName, bnf, vocabularyName, vocabulary) {
+  resetPrecedenceRelations() {
+    this.precedenceRelations = EMPTY_STRING;
+  }
+
+  update(ruleName, bnf, vocabularyName, vocabulary, precedenceRelations) {
     this.setBNF(ruleName, bnf);
 
     this.setVocabulary(vocabularyName, vocabulary);
+
+    this.setPrecedenceRelations(precedenceRelations);
   }
 
   toJSON() {
@@ -145,20 +160,22 @@ export default class CustomGrammar {
           statementBNF = this.statementBNF,
           typeVocabulary = this.typeVocabulary,
           symbolVocabulary = this.symbolVocabulary,
+          precedenceRelations = this.precedenceRelations,
           json = {
             name,
             termBNF,
             statementBNF,
             typeVocabulary,
-            symbolVocabulary
+            symbolVocabulary,
+            precedenceRelations
           };
     
     return json;
   }
 
   static fromJSON(json) {
-    const { name, termBNF, statementBNF, typeVocabulary, symbolVocabulary } = json,
-          customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary);
+    const { name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations } = json,
+          customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations);
 
     return customGrammar;
   }
@@ -168,13 +185,14 @@ export default class CustomGrammar {
           statementBNF = EMPTY_STRING,
           typeVocabulary = EMPTY_STRING,
           symbolVocabulary = EMPTY_STRING,
-          customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary);
+          precedenceRelations = EMPTY_STRING,
+          customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations);
 
     return customGrammar;
   }
 
-  static fromNameTermBNFStatementBNFTypeVocabularyAndSymbolVocabulary(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary) {
-    const customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary);
+  static fromNameTermBNFStatementBNFTypeVocabularySymbolVocabularyAndPrecedenceRelations(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations) {
+    const customGrammar = new CustomGrammar(name, termBNF, statementBNF, typeVocabulary, symbolVocabulary, precedenceRelations);
 
     return customGrammar;
   }

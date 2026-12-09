@@ -18,7 +18,7 @@ export default class NameSelect extends Select {
             USER_DEFINED_CUSTOM_GRAMMAR_NAME
           ],
           options = names.map((name, index) => {
-            const value = name,
+            const value = name, ///
                   selected = (index === 0);
 
             return (

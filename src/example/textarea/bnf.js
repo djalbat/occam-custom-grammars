@@ -11,7 +11,7 @@ export default class BNFTextarea extends Textarea {
   }
 
   setBNF(bnf) {
-    const value = bnf;
+    const value = bnf;  ///
 
     this.setValue(value);
   }

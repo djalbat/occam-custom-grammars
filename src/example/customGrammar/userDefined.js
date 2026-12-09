@@ -15,13 +15,16 @@ export const symbolVocabulary = `/(0|[1-9][0-9]*)/
 _
 `;
 
+export const precedenceRelations = ``;
+
 const name = USER_DEFINED_CUSTOM_GRAMMAR_NAME,
       json = {
         name,
         termBNF,
         statementBNF,
         typeVocabulary,
-        symbolVocabulary
+        symbolVocabulary,
+        precedenceRelations
       };
 
 const userDefinedCustomGrammar = CustomGrammar.fromJSON(json);

@@ -18,7 +18,7 @@ export default class VocabularyNameSelect extends Select {
             SYMBOL_VOCABULARY_NAME
           ],
           options  = vocabularyNames.map((vocabularyName, index) => {
-            const value = vocabularyName,
+            const value = vocabularyName, ///
                   selected = (index === 0);
 
             return (

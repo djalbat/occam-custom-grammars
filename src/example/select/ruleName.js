@@ -18,7 +18,7 @@ export default class RuleNameSelect extends Select {
             STATEMENT_RULE_NAME
           ],
           options = ruleNames.map((ruleName, index) => {
-            const value = ruleName,
+            const value = ruleName, ///
                   selected = (index === 2);
 
             return (

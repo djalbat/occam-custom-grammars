@@ -1,8 +1,10 @@
 "use strict";
 
+import withStyle from "easy-with-style";  ///
+
 import Textarea from "../textarea";
 
-export default class VocabularyTextarea extends Textarea {
+class VocabularyTextarea extends Textarea {
   getVocabulary() {
     const value = this.getValue(),
           vocabulary = value; ///
@@ -31,3 +33,9 @@ export default class VocabularyTextarea extends Textarea {
     spellCheck: "false"
   };
 }
+
+export default withStyle(VocabularyTextarea)`
+
+  height: 8rem;
+  
+`;
