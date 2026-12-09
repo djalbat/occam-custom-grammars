@@ -4,6 +4,7 @@ import { queryUtilities } from "occam-query";
 
 import Entry from "./entry";
 
+import { EMPTY_STRING } from "./constants";
 import { comparisonsFromRelationNode } from "./comparison";
 
 const { nodesQuery } = queryUtilities;
@@ -30,7 +31,38 @@ export default class Relation {
     return singular;
   }
 
-  forEachComparison(callback) { this.comparisons.forEach(callback); }
+  process(context) {
+    if (this.entry !== null) {
+      this.entry.process(context);
+    }
+
+    this.comparisons.forEach((comparison) => {
+      comparison.process(context);
+    });
+  }
+
+  asString() {
+    let string;
+
+    if (this.entry !== null) {
+      const entryString = this.entry.asString();
+
+      string = entryString; ///
+    } else {
+      let comparisonsString = EMPTY_STRING;
+
+      this.comparisons.reduce((comparison, index) => {
+        const truncated = (index > 0),
+              comparisonString = comparison.asString(truncated);
+
+        comparisonsString = `${comparisonsString}${comparisonString}`;
+      });
+
+      string = comparisonsString; ///
+    }
+
+    return string;
+  }
 
   static fromRelationNode(relationNode) {
     const entry = Entry.fromRelatiounNode(relationNode),

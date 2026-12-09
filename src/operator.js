@@ -27,6 +27,22 @@ export default class Operator {
     return this.greaterThan;
   }
 
+  asString() {
+    let string;
+
+    if (false) {
+      ///
+    } else if (this.equalTo) {
+      string = EQUAL_TO;
+    } else if (this.lessThan) {
+      string = LESS_THAN;
+    } else if (this.greaterThan) {
+      string = GREATER_THAN;
+    }
+
+    return string;
+  }
+
   static fromOperatorNode(operatorNode) {
     const opeartorTerminalNode = operatorTerminalNodeQuery(operatorNode),
           content = opeartorTerminalNode.getContent(),

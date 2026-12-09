@@ -1,5 +1,6 @@
 "use strict";
 
+import { Vertex } from "occam-directed-graphs";
 import { queryUtilities } from "occam-query";
 
 import { SINGULAR_RELATION_MULTIPLICITY } from "./constants";
@@ -23,6 +24,48 @@ export default class Entry {
 
   getName() {
     return this.name;
+  }
+
+  process(context) {
+    const { signMap } = context,
+          sign = signMap[this.name] || null;
+
+    if (sign === null) {
+      signMap[this.name] = this.sign;
+    } else {
+      if (this.sign !== sign) {
+        const entryString = this.asString();  ///
+
+        throw new Error(`The '${entryString}' entry's '${this.sign}' sign is different to an existing entry of the same name.`);
+      }
+    }
+
+    const { vertexMap } = context;
+
+    let vertex = vertexMap[this.name] || null;
+
+    if (vertex === null) {
+      let { vertexCount } = context;
+
+      const { directedGraph } = context,
+            vertexName = `vertex_${vertexCount}`;
+
+      vertex = directedGraph.addVertexByVertexName(vertexName);
+
+      vertexCount++;
+
+      Object.assign(context, {
+        vertexCount
+      });
+
+      vertexMap[this.name] = vertex;
+    }
+  }
+
+  asString() {
+    const string = `${this.sign}${this.name}`;
+
+    return string;
   }
 
   static fromRelatiounNode(relationNode) {

@@ -16,6 +16,23 @@ export default class Reference {
     return this.name;
   }
 
+  process(context) {
+    const { vertexMap } = context,
+          vertex = vertexMap[this.name] || null;
+
+    if (vertex === null) {
+      const referenceString = this.asString();
+
+      throw new Error(`There is no existing entry for the '${referenceString}' refernece.`);
+    }
+  }
+
+  asString() {
+    const string = this.name; ///
+
+    return string;
+  }
+
   static fromEntryOrReferenceNode(entryOrReferenceNode) {
     let entry = null;
 

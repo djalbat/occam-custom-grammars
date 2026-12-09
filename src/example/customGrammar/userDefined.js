@@ -22,6 +22,8 @@ _
 export const precedenceRelations = `
 
   +HAT < -UNDERSCORE
+  
+  HAT = +PERIOD
 
 `;
 

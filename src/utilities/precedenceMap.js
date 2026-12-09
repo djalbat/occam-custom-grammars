@@ -1,5 +1,6 @@
 "use strict";
 
+import { DirectedGraph } from "occam-directed-graphs";
 import { CustomGrammarPrecedenceRelationsLexer, CustomGrammarPrecedenceRelationsParser } from "occam-grammars";
 
 import { relationsFromDocumentNode } from "../relation";
@@ -10,13 +11,24 @@ const customGrammarPrecedenceRelationsLexer = CustomGrammarPrecedenceRelationsLe
       customGrammarPrecedenceRelationsParser = CustomGrammarPrecedenceRelationsParser.fromNothing();
 
 export function precedenceMapFromCustomGrammars(customGrammars) {
-  const precedenceMap = {},
-        documentNode = documentNodeFromCustomGrammars(customGrammars),
-        relations = relationsFromDocumentNode(documentNode);
+  const documentNode = documentNodeFromCustomGrammars(customGrammars),
+        relations = relationsFromDocumentNode(documentNode),
+        directedGraph = DirectedGraph.fromNothing(),
+        vertexCount = 0,
+        vertexMap = {},
+        signMap = {},
+        context = {
+          signMap,
+          vertexMap,
+          vertexCount,
+          directedGraph
+        };
 
   relations.forEach((relation) => {
-    debugger
+    relation.process(context);
   });
+
+  const precedenceMap = {};
 
   return precedenceMap;
 }
