@@ -7,7 +7,9 @@ import typesMap from "../typesMap";
 
 import { nominalLexer } from "../utilities/nominal";
 import { escape, trim } from "../utilities/regularExpression";
+import { forEachRuleNamaPart } from "../utilities/parts";
 import { EMPTY_STRING, UNASSIGNED_TYPE, BASE_TYPE_SYMBOL, REGULAR_EXPRESSION_TYPE } from "../constants";
+import { TERM_RULE_NAME, ARGUMENT_RULE_NAME, STATEMENT_RULE_NAME, META_ARGUMENT_RULE_NAME } from "../ruleNames";
 import { customGrammarBNFLexer, customGrammarBNFParser, customGrammarVocabularyLexer, customGrammarVocabularyParser } from "../utilities/grammar";
 
 const { first, second } = arrayUtilities,
@@ -76,6 +78,32 @@ export function validateBNF(bnf, ruleName) {
 
     if (!typesIncludeType) {
       throw new Error(`The "${content}" string literal's token's '${type}' type is not included in the '${ruleName}' rule's types.`)
+    }
+  });
+}
+
+export function validateRule(rule) {
+  const ruleName = rule.getName();
+
+  forEachRuleNamaPart(rule, (ruleNamePart) => {
+    const ruleNamePartRuleName = ruleNamePart.getRuleName();
+
+    switch (ruleName) {
+      case TERM_RULE_NAME: {
+        if (ruleNamePartRuleName !== ARGUMENT_RULE_NAME) {
+          throw new Error(`Term rules cannot have '${ruleNamePartRuleName}' rule name parts.`);
+        }
+
+        break;
+      }
+
+      case STATEMENT_RULE_NAME: {
+        if ((ruleNamePartRuleName !== ARGUMENT_RULE_NAME)  && (ruleNamePartRuleName !== META_ARGUMENT_RULE_NAME)) {
+          throw new Error(`Statement rules cannot have '${ruleNamePartRuleName}' rule name parts.`);
+        }
+
+        break;
+      }
     }
   });
 }

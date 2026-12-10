@@ -2,9 +2,9 @@
 
 import { arrayUtilities } from "necessary";
 
-
 import { ruleFromBNF } from "../utilities/bnf";
-import { validateBNF } from "../utilities/validate";
+import { validateBNF, validateRule } from "../utilities/validate";
+import { DEFAULT_CUSTOM_GRAMMAR_NAME } from "../grammarNames";
 import { TERM_RULE_NAME, STATEMENT_RULE_NAME } from "../ruleNames";
 
 const { push, tail, first } = arrayUtilities;
@@ -31,7 +31,15 @@ function ruleFromCustomGrammars(customGrammars, ruleName) {
 
     validateBNF(bnf, ruleName);
 
-    ruleFromBNF(bnf, rules);
+    const rule = ruleFromBNF(bnf, rules);
+
+    if (rule !== null) {
+      const customGrammarName = customGrammar.getName();
+
+      if (customGrammarName !== DEFAULT_CUSTOM_GRAMMAR_NAME) {
+        validateRule(rule);
+      }
+    }
   });
 
   const rule = combineRules(rules);

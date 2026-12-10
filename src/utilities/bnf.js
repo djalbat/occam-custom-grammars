@@ -10,11 +10,11 @@ const bnfLexer = BNFLexer.fromNothing(),
 const { first } = arrayUtilities;
 
 export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
+  let rule = null;
+
   const content = bnf,  ///
         tokens = bnfLexer.tokenise(content),
         bnfNode = bnfParser.parse(tokens);
-
-  let rule = null;
 
   if (bnfNode !== null) {
     const rules = bnfNode.generateRules(Rule, precedenceMap),
@@ -30,6 +30,8 @@ export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
   if (rule !== null) {
     rules.push(rule);
   }
+
+  return rule;
 }
 
 const defaultPrecedenceMap = {

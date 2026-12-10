@@ -26,12 +26,6 @@ export default class Entry {
   }
 
   prepare(context) {
-    if (this.name === TERM_SUBSTITUTION) {
-      const entryString = this.asString();  ///
-
-      throw new Error(`The '${entryString}' entry's '${this.name}' name is reserved.`);
-    }
-
     const { signMap } = context,
           sign = signMap[this.name] || null;
 

@@ -21,7 +21,7 @@ import defaultCustomGrammar from "../customGrammar/default";
 import userDefinedCustomGrammar from "./customGrammar/userDefined";
 import PrecedenceRelationsTextarea from "./textarea/precedenceRelations";
 
-import { DEFAULT_CUSTOM_GRAMMAR_NAME, USER_DEFINED_CUSTOM_GRAMMAR_NAME } from "./grammarNames";
+import { DEFAULT_CUSTOM_GRAMMAR_NAME } from "./grammarNames";
 
 const { lexerFromCombinedCustomGrammar } = lexersUtilities,
       { parserFromCombinedCustomGrammar } = parsersUtilities;
@@ -121,7 +121,7 @@ class View extends Element {
             <SubHeading>
               Precedence relations
             </SubHeading>
-            <PrecedenceRelationsTextarea/>
+            <PrecedenceRelationsTextarea onKeyUp={keyUpHandler} />
             <SubHeading>
               Start rule
             </SubHeading>
