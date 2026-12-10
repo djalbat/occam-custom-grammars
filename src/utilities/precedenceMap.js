@@ -53,11 +53,9 @@ function contentFromCustomGrammars(customGrammars) {
   customGrammars.forEach((customGrammar) => {
     const customGrammarPrecedenceRelations = customGrammar.getPrecedenceRelations();
 
-    precedenceRelations = `${precedenceRelations}
-    
-${customGrammarPrecedenceRelations}    
-    
-    `;
+    precedenceRelations = `${customGrammarPrecedenceRelations}    
+
+${precedenceRelations}`;
   });
 
   const content = precedenceRelations;  ///
