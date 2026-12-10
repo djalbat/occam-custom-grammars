@@ -35,5 +35,5 @@ export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
 }
 
 const defaultPrecedenceMap = {
-  TERM_SUBSTITUTION: 1000
+  TERM_SUBSTITUTION: Infinity
 };
