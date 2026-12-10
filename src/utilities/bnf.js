@@ -9,7 +9,7 @@ const bnfLexer = BNFLexer.fromNothing(),
 
 const { first } = arrayUtilities;
 
-export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
+export function ruleFromBNF(bnf, precedenceMap) {
   let rule = null;
 
   const content = bnf,  ///
@@ -27,13 +27,5 @@ export function ruleFromBNF(bnf, rules, precedenceMap = defaultPrecedenceMap) {
     }
   }
 
-  if (rule !== null) {
-    rules.push(rule);
-  }
-
   return rule;
 }
-
-const defaultPrecedenceMap = {
-  TERM_SUBSTITUTION: Infinity
-};

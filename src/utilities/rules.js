@@ -9,13 +9,13 @@ import { TERM_RULE_NAME, STATEMENT_RULE_NAME } from "../ruleNames";
 
 const { push, tail, first } = arrayUtilities;
 
-export function rulesFromCustomGrammars(customGrammars) {
+export function rulesFromCustomGrammars(customGrammars, precedenceMap = {}) {
   const ruleNames = [
           TERM_RULE_NAME,
           STATEMENT_RULE_NAME,
         ],
         rules = ruleNames.map((ruleName) => {
-          const rule = ruleFromCustomGrammars(customGrammars, ruleName);
+          const rule = ruleFromCustomGrammars(customGrammars, ruleName, precedenceMap);
 
           return rule;
         });
@@ -23,7 +23,7 @@ export function rulesFromCustomGrammars(customGrammars) {
   return rules;
 }
 
-function ruleFromCustomGrammars(customGrammars, ruleName) {
+function ruleFromCustomGrammars(customGrammars, ruleName, precedenceMap) {
   const rules = [];
 
   customGrammars.forEach((customGrammar) => {
@@ -31,7 +31,7 @@ function ruleFromCustomGrammars(customGrammars, ruleName) {
 
     validateBNF(bnf, ruleName);
 
-    const rule = ruleFromBNF(bnf, rules);
+    const rule = ruleFromBNF(bnf, precedenceMap);
 
     if (rule !== null) {
       const customGrammarName = customGrammar.getName();
@@ -39,6 +39,8 @@ function ruleFromCustomGrammars(customGrammars, ruleName) {
       if (customGrammarName !== DEFAULT_CUSTOM_GRAMMAR_NAME) {
         validateRule(rule);
       }
+
+      rules.push(rule);
     }
   });
 

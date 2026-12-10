@@ -50,7 +50,7 @@ export default class CombinedCustomGrammar {
 
     const precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
           entries = entriesFromCustomGrammars(customGrammars),
-          rules = rulesFromCustomGrammars(customGrammars),
+          rules = rulesFromCustomGrammars(customGrammars, precedenceMap),
           combinedCustomGrammar = new CombinedCustomGrammar(rules, entries, precedenceMap);
 
     return combinedCustomGrammar;
@@ -66,7 +66,7 @@ export default class CombinedCustomGrammar {
 
     const precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
           entries = entriesFromCustomGrammars(customGrammars),
-          rules = rulesFromCustomGrammars(customGrammars),
+          rules = rulesFromCustomGrammars(customGrammars, precedenceMap),
           combinedCustomGrammar = new CombinedCustomGrammar(rules, entries, precedenceMap);
     
     return combinedCustomGrammar;
