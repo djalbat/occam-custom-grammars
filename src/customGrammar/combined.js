@@ -48,9 +48,9 @@ export default class CombinedCustomGrammar {
       ];
     }
 
-    const rules = rulesFromCustomGrammars(customGrammars),
+    const precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
           entries = entriesFromCustomGrammars(customGrammars),
-          precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
+          rules = rulesFromCustomGrammars(customGrammars),
           combinedCustomGrammar = new CombinedCustomGrammar(rules, entries, precedenceMap);
 
     return combinedCustomGrammar;
@@ -64,9 +64,9 @@ export default class CombinedCustomGrammar {
       ];
     }
 
-    const rules = rulesFromCustomGrammars(customGrammars),
+    const precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
           entries = entriesFromCustomGrammars(customGrammars),
-          precedenceMap = precedenceMapFromCustomGrammars(customGrammars),
+          rules = rulesFromCustomGrammars(customGrammars),
           combinedCustomGrammar = new CombinedCustomGrammar(rules, entries, precedenceMap);
     
     return combinedCustomGrammar;
