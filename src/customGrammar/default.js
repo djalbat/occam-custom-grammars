@@ -2,8 +2,8 @@
 
 import CustomGrammar from "../customGrammar";
 
-import { EMPTY_STRING } from "../constants";
 import { DEFAULT_CUSTOM_GRAMMAR_NAME } from "../grammarNames";
+import { EMPTY_STRING, TERM_SUBSTITUTION } from "../constants";
 
 export const termBNF = `term                                 ::=  "(" (argument) ")"
 
@@ -27,7 +27,7 @@ export const statementBNF = `statement                            ::=  "(" (meta
 
                                        |  propertyAssertion  
 
-                                       |  metavariable termSubstitution? - TERM_SUBSTITUTION
+                                       |  metavariable termSubstitution? - ${TERM_SUBSTITUTION}
 
                                        ;`;
 

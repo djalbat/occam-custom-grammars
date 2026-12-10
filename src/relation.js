@@ -31,13 +31,19 @@ export default class Relation {
     return singular;
   }
 
-  process(context) {
+  prepare(context) {
     if (this.entry !== null) {
-      this.entry.process(context);
+      this.entry.prepare(context);
     }
 
     this.comparisons.forEach((comparison) => {
-      comparison.process(context);
+      comparison.prepare(context);
+    });
+  }
+
+  commit(context) {
+    this.comparisons.forEach((comparison) => {
+      comparison.commit(context);
     });
   }
 

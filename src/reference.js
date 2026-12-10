@@ -2,6 +2,8 @@
 
 import { queryUtilities } from "occam-query";
 
+import { TERM_SUBSTITUTION } from "./constants";
+
 const { nodeQuery } = queryUtilities;
 
 const referenceNodeQuery = nodeQuery("/reference"),
@@ -16,7 +18,13 @@ export default class Reference {
     return this.name;
   }
 
-  process(context) {
+  prepare(context) {
+    if (this.name === TERM_SUBSTITUTION) {
+      const referenceString = this.asString();
+
+      throw new Error(`The entry for the '${referenceString}' refernece is reserved.`);
+    }
+
     const { vertexMap } = context,
           vertex = vertexMap[this.name] || null;
 
@@ -25,6 +33,10 @@ export default class Reference {
 
       throw new Error(`There is no existing entry for the '${referenceString}' refernece.`);
     }
+  }
+
+  commit(context) {
+    ///
   }
 
   asString() {

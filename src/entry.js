@@ -1,9 +1,8 @@
 "use strict";
 
-import { Vertex } from "occam-directed-graphs";
 import { queryUtilities } from "occam-query";
 
-import { SINGULAR_RELATION_MULTIPLICITY } from "./constants";
+import { TERM_SUBSTITUTION, SINGULAR_RELATION_MULTIPLICITY } from "./constants";
 
 const { nodeQuery } = queryUtilities;
 
@@ -26,7 +25,13 @@ export default class Entry {
     return this.name;
   }
 
-  process(context) {
+  prepare(context) {
+    if (this.name === TERM_SUBSTITUTION) {
+      const entryString = this.asString();  ///
+
+      throw new Error(`The '${entryString}' entry's '${this.name}' name is reserved.`);
+    }
+
     const { signMap } = context,
           sign = signMap[this.name] || null;
 
@@ -60,6 +65,10 @@ export default class Entry {
 
       vertexMap[this.name] = vertex;
     }
+  }
+
+  commit(context) {
+    ///
   }
 
   asString() {

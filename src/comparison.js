@@ -42,50 +42,54 @@ export default class Comparison {
     return equality;
   }
 
-  getVertexName(name, context) {
-    const { vertexMap } = context,
-          vertex = vertexMap[name],
-          vertexName = vertex.getName();
+  prepare(context) {
+    this.leftEntryOrReference.prepare(context);
 
-    return vertexName;
-  }
-
-  getSourceVertexName(context) {
-    const lessThan = this.isLessThan(),
-          sourceName = lessThan ?
-                         this.leftEntryOrReference.getName() :  ///
-                           this.rightEntryOrReference.getName(),  ///
-          sourceVertexName = this.getVertexName(sourceName, context);
-
-    return sourceVertexName;
-  }
-
-  getTargetVertexName(context) {
-    const lessThan = this.isLessThan(),
-          targetName = lessThan ?
-                         this.rightEntryOrReference.getName() :  ///
-                           this.leftEntryOrReference.getName(),  ///
-          targetVertexName = this.getVertexName(targetName, context);
-
-    return targetVertexName;
-  }
-
-  process(context) {
-    this.leftEntryOrReference.process(context);
-
-    this.rightEntryOrReference.process(context);
+    this.rightEntryOrReference.prepare(context);
 
     const equality = this.isEquality();
 
-    if (equality) {
-      debugger
-    } else {
-      const { directedGraph } = context,
-            sourceVertexName = this.getSourceVertexName(context),
-            targetVertexName = this.getTargetVertexName(context);
-
-      directedGraph.addEdgeBySourceVertexNameAndTargetVertexName(sourceVertexName, targetVertexName);
+    if (!equality) {
+      return;
     }
+
+    const { vertexMap, directedGraph } = context,
+          leftName = this.leftEntryOrReference.getName(), ///
+          rightName = this.rightEntryOrReference.getName(); ///
+
+    let leftVertex = vertexMap[leftName],
+        rightVertex = vertexMap[rightName];
+
+    const rightVertexName = rightVertex.getName();
+
+    directedGraph.removeVertexByVertexName(rightVertexName);
+
+    rightVertex = leftVertex; ///
+
+    vertexMap[rightName] = rightVertex; ///
+  }
+
+  commit(context) {
+    const equality = this.isEquality();
+
+    if (equality) {
+      return;
+    }
+
+    const { vertexMap, directedGraph } = context,
+          lettThan = this.isLessThan(),
+          sourceName = lettThan ?
+                          this.leftEntryOrReference.getName() :   ///
+                            this.rightEntryOrReference.getName(), ///
+          targetName = lettThan ?
+                          this.rightEntryOrReference.getName() :  ///
+                            this.leftEntryOrReference.getName(),  ///
+          sourceVertex = vertexMap[sourceName],
+          targetVertex = vertexMap[targetName],
+          sourceVertexName = sourceVertex.getName(),
+          targetVertexName = targetVertex.getName();
+
+    directedGraph.addEdgeBySourceVertexNameAndTargetVertexName(sourceVertexName, targetVertexName);
   }
 
   asString(truncated) {
