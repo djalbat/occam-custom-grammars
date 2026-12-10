@@ -77,11 +77,11 @@ export default class Comparison {
     }
 
     const { vertexMap, directedGraph } = context,
-          lettThan = this.isLessThan(),
-          sourceName = lettThan ?
+          greaterThan = this.isGreaterThan(),
+          sourceName = greaterThan ?
                           this.leftEntryOrReference.getName() :   ///
                             this.rightEntryOrReference.getName(), ///
-          targetName = lettThan ?
+          targetName = greaterThan ?
                           this.rightEntryOrReference.getName() :  ///
                             this.leftEntryOrReference.getName(),  ///
           sourceVertex = vertexMap[sourceName],
