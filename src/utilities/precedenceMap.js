@@ -16,9 +16,11 @@ export function precedenceMapFromCustomGrammars(customGrammars) {
         directedGraph = DirectedGraph.fromNothing(),
         vertexCount = 0,
         vertexMap = {},
+        namesMap = {},
         signMap = {},
         context = {
           signMap,
+          namesMap,
           vertexMap,
           vertexCount,
           directedGraph
@@ -41,8 +43,9 @@ export function precedenceMapFromCustomGrammars(customGrammars) {
     throw new Error(`There is a ${firstCycleString} cycle present, possibly amoung others.`);
   }
 
-  const orderedVertexNames = directedGraph.getOrderedVertexNames(),
-        precedenceMap = precedenceMapFromOrderedVertexNames(orderedVertexNames, context);
+  const strandedVertexNames = directedGraph.removeStrandedVertexes(),
+        orderedVertexNames = directedGraph.getOrderedVertexNames(),
+        precedenceMap = precedenceMapFromOrderedVertexNamesAndStandedVertexNames(orderedVertexNames, strandedVertexNames, context);
 
   return precedenceMap;
 }
@@ -72,12 +75,32 @@ function documentNodeFromCustomGrammars(customGrammars) {
   return documentNode;
 }
 
-function precedenceMapFromOrderedVertexNames(orderedVertexNames, context) {
+function precedenceMapFromOrderedVertexNamesAndStandedVertexNames(orderedVertexNames, strandedVertexNames, context) {
   const precedenceMap = {};
 
-  const { vertexMap } = context,
-        vertexMapEntries = Object.entries(vertexMap),
-        namesMap = {};
+  updateNamesMap(context);
+
+  strandedVertexNames.forEach((strandedVertexName) => {
+    const strength = 1; ///
+
+    uupdatePrecedenceMap(precedenceMap, strandedVertexName, strength, context);
+  });
+
+  orderedVertexNames.forEach((orderedVertexName, index) => {
+    const length = orderedVertexNames.length,
+          strength = length - index + 1;
+
+    uupdatePrecedenceMap(precedenceMap, orderedVertexName, strength, context);
+  });
+
+  precedenceMap[TERM_SUBSTITUTION] = Infinity;
+
+  return precedenceMap;
+}
+
+function updateNamesMap(context) {
+  const { namesMap, vertexMap } = context,
+        vertexMapEntries = Object.entries(vertexMap);
 
   vertexMapEntries.forEach((vertexMapEntry) => {
     const [ name, vertex ] = vertexMapEntry,
@@ -88,25 +111,18 @@ function precedenceMapFromOrderedVertexNames(orderedVertexNames, context) {
 
     namesMap[vertexName] = names;
   });
+}
 
+function uupdatePrecedenceMap(precedenceMap, vertexName, strength, context) {
   const { signMap } = context,
-        length = orderedVertexNames.length;
+        names = namesMap[vertexName];
 
-  orderedVertexNames.forEach((vertexName, index) => {
-    const names = namesMap[vertexName],
-          strength = length - index; ///
-
-    names.forEach((name) => {
-      const sign = signMap[name],
-            precedence = (sign === MINUS_SIGN) ?
+  names.forEach((name) => {
+    const sign = signMap[name],
+          precedence = (sign === MINUS_SIGN) ?
                           -strength :
                             strength;
 
-      precedenceMap[name] = precedence;
-    });
+    precedenceMap[name] = precedence;
   });
-
-  precedenceMap[TERM_SUBSTITUTION] = Infinity;
-
-  return precedenceMap;
 }
