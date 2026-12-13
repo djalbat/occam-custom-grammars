@@ -40,7 +40,7 @@ export function precedenceMapFromCustomGrammars(customGrammars) {
     const firstCycle = directedGraph.getFirstCycle(),
           firstCycleString = cycleAsString(firstCycle);
 
-    throw new Error(`There is a ${firstCycleString} cycle present, possibly amoung others.`);
+    throw new Error(`There is a ${firstCycleString} cycle present, possibly among others.`);
   }
 
   const strandedVertexNames = directedGraph.removeStrandedVertexes(),
@@ -83,19 +83,32 @@ function precedenceMapFromOrderedVertexNamesAndStandedVertexNames(orderedVertexN
   strandedVertexNames.forEach((strandedVertexName) => {
     const strength = 1; ///
 
-    uupdatePrecedenceMap(precedenceMap, strandedVertexName, strength, context);
+    updatePrecedenceMap(precedenceMap, strandedVertexName, strength, context);
   });
 
   orderedVertexNames.forEach((orderedVertexName, index) => {
-    const length = orderedVertexNames.length,
-          strength = length - index + 1;
+    const strength = index + 2;
 
-    uupdatePrecedenceMap(precedenceMap, orderedVertexName, strength, context);
+    updatePrecedenceMap(precedenceMap, orderedVertexName, strength, context);
   });
 
   precedenceMap[TERM_SUBSTITUTION] = Infinity;
 
   return precedenceMap;
+}
+
+function updatePrecedenceMap(precedenceMap, vertexName, strength, context) {
+  const { signMap, namesMap } = context,
+        names = namesMap[vertexName];
+
+  names.forEach((name) => {
+    const sign = signMap[name],
+          precedence = (sign === MINUS_SIGN) ?
+                          -strength :
+                            strength;
+
+    precedenceMap[name] = precedence;
+  });
 }
 
 function updateNamesMap(context) {
@@ -110,19 +123,5 @@ function updateNamesMap(context) {
     names.push(name);
 
     namesMap[vertexName] = names;
-  });
-}
-
-function uupdatePrecedenceMap(precedenceMap, vertexName, strength, context) {
-  const { signMap } = context,
-        names = namesMap[vertexName];
-
-  names.forEach((name) => {
-    const sign = signMap[name],
-          precedence = (sign === MINUS_SIGN) ?
-                          -strength :
-                            strength;
-
-    precedenceMap[name] = precedence;
   });
 }
