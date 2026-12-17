@@ -22,7 +22,7 @@ export default class Reference {
     if (this.name === TERM_SUBSTITUTION) {
       const referenceString = this.asString();
 
-      throw new Error(`The entry for the '${referenceString}' refernece is reserved.`);
+      throw new Error(`The entry for the '${referenceString}' reference is reserved.`);
     }
 
     const { vertexMap } = context,
@@ -31,7 +31,7 @@ export default class Reference {
     if (vertex === null) {
       const referenceString = this.asString();
 
-      throw new Error(`There is no existing entry for the '${referenceString}' refernece.`);
+      throw new Error(`There is no existing entry for the '${referenceString}' reference.`);
     }
   }
 
